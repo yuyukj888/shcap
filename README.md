@@ -4,7 +4,7 @@
 
 **NapCat 的延续版 · 现代化 QQ 机器人 OneBot 11 协议端**
 
-[![version](https://img.shields.io/badge/version-1.0.5-2f6fed?style=flat-square)](https://github.com/yuyukj888/shcap/releases)
+[![version](https://img.shields.io/badge/version-1.0.6-2f6fed?style=flat-square)](https://github.com/yuyukj888/shcap/releases)
 [![docker](https://img.shields.io/badge/docker-ghcr.io%2Fyuyukj888%2Fshcap-2496ed?style=flat-square)](https://github.com/yuyukj888/shcap/pkgs/container/shcap)
 [![OneBot11](https://img.shields.io/badge/OneBot-11-4c1?style=flat-square)](https://11.onebot.dev/)
 [![QQ群](https://img.shields.io/badge/QQ%E7%BE%A4-SH%E5%B7%A5%E4%BD%9C%E5%AE%A4-12b7f5?style=flat-square)](https://qm.qq.com/q/j6oy4NvXbi)
@@ -27,7 +27,7 @@ SHCAP 是 [NapCat](https://github.com/NapNeko/NapCatQQ) 的延续版（基于 Na
 - **重启后免验证快速登录**：固定主机名 + 优雅退出，容器重建不再反复要求新设备验证
 - 独立品牌与蓝色主题（SH 标识），不再依赖上游仓库
 
-> **关于 QQ 版本**：镜像内是 QQ **3.2.35**；NapCat 4.18.42 的偏移表主要覆盖 3.2.30–3.2.35 区间。
+> **关于 QQ 版本**：镜像内是 QQ **3.2.35-54395**，v1.0.6 起已补齐该版本 x64 / arm64 的封包偏移（PacketBackend 完整可用，含 `send_packet`、`get_unidirectional_friend_list`）；偏移表同时预置了 QQ **3.2.36-55723**（x64）条目，用 `deploy/Dockerfile.qq336` 换 3.2.36 deb 包即可用（已实测，entrypoint 会自动同步 QQ 版本配置）。
 > 如果你自己换 QQ deb 包，注意 `/opt/QQ/resources/app/package.json` 的 `main` 必须回到 `./loadNapCat.js`，
 > 否则只有 QQ 进程、没有 NapCat（详见 [打包自己的 QQ 版本](#打包自己的-qq-版本)）。
 
@@ -40,7 +40,7 @@ SHCAP 是 [NapCat](https://github.com/NapNeko/NapCatQQ) 的延续版（基于 Na
 
 > 镜像约 1.57 GB，已内置运行时依赖（容器里没有 node/npm）。
 > 当前 digest：`sha256:ca49a492028c7ed562bc217919dc5cb45fe53612c3ac820f85ca26de7a074d7c`
-> 国内拉不动 `ghcr.io` 时换成南京大学镜像源：`ghcr.nju.edu.cn/yuyukj888/shcap:1.0.5`
+> 国内拉不动 `ghcr.io` 时换成南京大学镜像源：`ghcr.nju.edu.cn/yuyukj888/shcap:1.0.6`
 
 ### 方式 A：docker run
 
@@ -56,7 +56,7 @@ docker run -d --name shcap \
   -p 3001:3001 \
   -v /opt/shcap/config:/app/napcat/config \
   -v /opt/shcap/qq:/app/.config/QQ \
-  ghcr.io/yuyukj888/shcap:1.0.5
+  ghcr.io/yuyukj888/shcap:1.0.6
 ```
 
 ### 方式 B：docker compose（推荐长期使用）
@@ -96,7 +96,7 @@ Release 里的 `NapCat.Shell.zip` 和 NapCat 官方保持一致：**内置了 `n
 
 ```bash
 mkdir -p shcap-build/patches && cd shcap-build
-cp /path/to/NapCat.Shell.zip .                       # v1.0.5 Release 资产
+cp /path/to/NapCat.Shell.zip .                       # v1.0.6 Release 资产
 
 curl -fsSLO https://raw.githubusercontent.com/yuyukj888/shcap/main/deploy/Dockerfile.shcap
 curl -fsSL -o patches/entrypoint.sh https://raw.githubusercontent.com/yuyukj888/shcap/main/deploy/patches/entrypoint.sh

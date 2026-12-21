@@ -206,6 +206,16 @@ if [ -f /proc/self/cpuset ]; then
     mount --bind "$FAKE_CPUSET" /proc/self/cpuset 2>/dev/null || true
 fi
 
+# 同步 QQ 版本配置：镜像内 QQ 升级后，数据卷里 versions/config.json 的 curVersion 若仍是旧版，
+# 内核 SSO 包头会带旧版本号，服务端对 OidbSvcTrpcTcp 封包报 145 请求包解析失败（rkey 等不可用）
+QQ_VERSIONS_CFG=/app/.config/QQ/versions/config.json
+QQ_PKG_VERSION=$(grep -o '"version": *"[^"]*"' /opt/QQ/resources/app/package.json | head -1 | sed 's/.*"\([^"]*\)"$/\1/')
+if [ -f "${QQ_VERSIONS_CFG}" ] && [ -n "${QQ_PKG_VERSION}" ]; then
+    QQ_BUILD_ID="${QQ_PKG_VERSION##*-}"
+    sed -i "s/\"curVersion\": *\"[^\"]*\"/\"curVersion\": \"${QQ_PKG_VERSION}\"/" "${QQ_VERSIONS_CFG}"
+    sed -i "s/\"buildId\": *\"[^\"]*\"/\"buildId\": \"${QQ_BUILD_ID}\"/" "${QQ_VERSIONS_CFG}"
+fi
+
 : ${NAPCAT_GID:=0}
 : ${NAPCAT_UID:=0}
 usermod -o -u ${NAPCAT_UID} napcat

@@ -70,13 +70,29 @@ export class NativePacketClient {
       return { seq: 0, cmd, data: Buffer.alloc(0) };
     }
 
-    const sendPromise = this.napcore
-      .sendSsoCmdReqByContend(cmd, data)
-      .then(ret => ({
+    const sendPromise = (async () => {
+      // QQ 3.2.36（9.9.38 内核）起 sendSsoCmdReqByContend 返回 {result, errMsg, rsp:string}，
+      // 旧内核返回 {rspbuffer: Buffer}；两种结构都兼容，rsp 按 latin1 还原原始字节
+      type SsoRet = { rspbuffer?: Buffer; result?: number; errMsg?: string; rsp?: string } | undefined;
+      const r = await this.napcore.sendSsoCmdReqByContend(cmd, data) as SsoRet;
+      let buf: Buffer | undefined;
+      if (r && Buffer.isBuffer(r.rspbuffer)) {
+        buf = r.rspbuffer;
+      } else if (r && typeof r.rsp === 'string') {
+        if (r.result !== undefined && r.result !== 0) {
+          throw new Error(`[PacketClient] sendSsoCmdReqByContend cmd=${cmd} result=${r.result} errMsg=${r.errMsg ?? ''}`);
+        }
+        buf = Buffer.from(r.rsp, 'latin1');
+      }
+      if (!buf) {
+        throw new Error(`[PacketClient] sendSsoCmdReqByContend cmd=${cmd} 返回结构无法识别: ${JSON.stringify(r)?.slice(0, 200)}`);
+      }
+      return {
         seq: 0,
         cmd,
-        data: (ret as { rspbuffer: Buffer; }).rspbuffer,
-      }));
+        data: buf,
+      };
+    })();
 
     let timeoutHandle: ReturnType<typeof setTimeout>;
     const timeoutPromise = new Promise<RecvPacketData>((_resolve, reject) => {

@@ -1,8 +1,8 @@
 services:
   shcap:
     # SHCAP 官方镜像：已内置 SHCAP 界面 + HTML 邮件告警 + 优雅退出补丁，pull 下来直接可用
-    # 国内加速：ghcr.nju.edu.cn/yuyukj888/shcap:1.0.5
-    image: ghcr.io/yuyukj888/shcap:1.0.5
+    # 国内加速：ghcr.nju.edu.cn/yuyukj888/shcap:1.0.6
+    image: ghcr.io/yuyukj888/shcap:1.0.6
     container_name: shcap
     restart: unless-stopped
     # 固定主机名：Docker 默认用容器 ID 当 hostname，重建后 QQ 会当成新设备，反复要求新设备验证

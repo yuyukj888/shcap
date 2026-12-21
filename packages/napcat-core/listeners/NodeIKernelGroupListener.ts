@@ -13,6 +13,10 @@ export class NodeIKernelGroupListener {
   onGroupAllInfoChange (..._args: unknown[]): any {
   }
 
+  // 9.9.37（QQ 3.2.35）新增回调，内核会调用；空实现容错，避免缺失方法导致事件静默丢失
+  onGroupAIOSlotInfoChange (..._args: unknown[]): any {
+  }
+
   onGroupBulletinChange (..._args: unknown[]): any {
   }
 
