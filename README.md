@@ -35,14 +35,16 @@ SHCAP 是 [NapCat](https://github.com/NapNeko/NapCatQQ) 的延续版（基于 Na
 
 ## 一、快速开始
 
+> ⚠️ **v1.0.6 官方 GHCR 镜像尚未推送成功，`ghcr.io/yuyukj888/shcap:1.0.6` 暂时拉不到（not found）。**
+> 新装 Docker 用户请先按下面「方式 D」用 Release 的 `NapCat.Shell.zip` 本地构建 `shcap:local` 再启动，并把 compose 里的 `image:` 改成 `shcap:local`（数据卷不变）。
+> 已装用户用 WebUI 版本管理或 Shell 包更新不受影响。镜像就绪后本提示会移除，方式 A/B 即可直接使用。
+
 官方镜像 `ghcr.io/yuyukj888/shcap` 已经把 **SHCAP 界面 + HTML 邮件模板 + 优雅退出补丁**全部打了进去。
 **拉下来就是 SHCAP**，不需要再下载 Shell 包、也不用覆盖文件。
 
-> 镜像约 1.57 GB，已内置运行时依赖（容器里没有 node/npm）。
-> 当前 digest：`sha256:ca49a492028c7ed562bc217919dc5cb45fe53612c3ac820f85ca26de7a074d7c`
-> 国内拉不动 `ghcr.io` 时换成南京大学镜像源：`ghcr.nju.edu.cn/yuyukj888/shcap:1.0.6`
+> 镜像约 1.57 GB，已内置运行时依赖（容器里没有 node/npm）。v1.0.6 镜像就绪后这里会补上 digest。
 
-### 方式 A：docker run
+### 方式 A：docker run（镜像就绪后可用）
 
 ```bash
 mkdir -p /opt/shcap/{config,qq} && cd /opt/shcap
@@ -59,7 +61,7 @@ docker run -d --name shcap \
   ghcr.io/yuyukj888/shcap:1.0.6
 ```
 
-### 方式 B：docker compose（推荐长期使用）
+### 方式 B：docker compose（推荐长期使用，镜像就绪后可用；现在请先方式 D 构建并把 image 改为 shcap:local）
 
 ```bash
 git clone https://github.com/yuyukj888/shcap.git && cd shcap/deploy
